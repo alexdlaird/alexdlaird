@@ -30,7 +30,7 @@
     },
     "inertlabs": {
         "inertlabs.github.io": "inertlabs.github.io",
-        ".github": "HeliumEdu-dot-github",
+        ".github": "inertlabs-dot-github",
         "infra": "helium",
         "platform": "helium/projects/platform",
         "frontend": "helium/projects/frontend",
