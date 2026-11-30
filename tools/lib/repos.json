@@ -8,9 +8,6 @@
         "shipshape": "shipshape",
         "fastlane-plugin-bosun": "fastlane-plugin-bosun",
         "cortex": "cortex",
-        "hearth": "hearth",
-        "ha-hearth": "ha-hearth",
-        "pyhearth": "pyhearth",
         "amazon-auth": "amazon-auth",
         "amazon-orders": "amazon-orders",
         "amazon-orders-mcp": "amazon-orders-mcp",
@@ -24,9 +21,7 @@
         "pyngrok-example-django": "pyngrok-example-django",
         "pyngrok-example-fastapi": "pyngrok-example-fastapi",
         "pyngrok-example-flask": "pyngrok-example-flask",
-        "hookee": "hookee",
-        "theatre121": "theatre121",
-        "venus-direct": "venus-direct"
+        "hookee": "hookee"
     },
     "inertlabs": {
         "inertlabs.github.io": "inertlabs.github.io",
@@ -35,6 +30,11 @@
         "platform": "helium/projects/platform",
         "frontend": "helium/projects/frontend",
         "www": "helium/projects/www",
-        "connector": "helium/projects/connector"
+        "connector": "helium/projects/connector",
+        "hearth": "hearth",
+        "ha-hearth": "ha-hearth",
+        "pyhearth": "pyhearth",
+        "theatre121": "theatre121",
+        "venus-direct": "venus-direct"
     }
 }
