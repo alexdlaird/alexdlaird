@@ -150,6 +150,8 @@ write_runner_env() {
   as_ci sh -c "printf '%s\n' '${RUNNER_PATH}' >'${RUNNER_DIR}/.path'"
   {
     echo "LANG=en_US.UTF-8"
+    # CocoaPods' cache isn't safe for concurrent installs, and runners sharing a CI user would share it.
+    echo "CP_CACHE_DIR=${HOME_DIR}/Library/Caches/CocoaPods-${NAME}"
     if [[ -n "$ANDROID_HOME_DIR" ]]; then
       echo "ANDROID_HOME=${ANDROID_HOME_DIR}"
     fi
