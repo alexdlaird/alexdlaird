@@ -16,6 +16,9 @@ fi
 
 brew tap hashicorp/tap
 brew tap twilio/brew
+brew tap anomalyco/tap
+
+brew trust --tap hashicorp/tap twilio/brew anomalyco/tap
 
 brew install zsh vim tmux hugo \
              pyenv python@3.12 \
@@ -28,13 +31,15 @@ brew install zsh vim tmux hugo \
              ffmpeg bento4 gettext grep gnu-sed wget curl \
              openssl@3 ca-certificates gpg \
              awscli awslogs gh twilio hashicorp/tap/terraform \
-             anomalyco/tap/opencode
+             anomalyco/tap/opencode \
+  || { echo "!!> brew install failed; fix the errors above and rerun"; return 1 2>/dev/null || exit 1; }
 
-brew install --cask android-commandlinetools claude-code
+brew install --cask android-commandlinetools claude-code github
 
 . "$DIR/dev-init-nvm"
 
-npm install -g @mariozechner/pi-coding-agent
+npm install -g @mariozechner/pi-coding-agent \
+  --fetch-retries=1 --fetch-timeout=30000 --fetch-retry-maxtimeout=30000
 
 # Symlink autoenv (skip if already exists)
 if [[ ! -L "$HOME/.autoenv" ]]; then
@@ -42,8 +47,5 @@ if [[ ! -L "$HOME/.autoenv" ]]; then
 fi
 
 . "$DIR/init-pi-opencode.sh"
-
-ln -snf "$HOME/Developer/cortex/finetune" "$HOME/Developer/private-dev/servers/cortex/finetune/engine"
-ln -snf "$HOME/Developer/cortex/rag" "$HOME/Developer/private-dev/servers/cortex/rag/engine"
 
 section_footer "brew setup"

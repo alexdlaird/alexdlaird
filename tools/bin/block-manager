@@ -75,7 +75,9 @@ add_or_update_block() {
 
   # Read and expand only $HOME in source content (not $PATH or other vars)
   local expanded_content
-  expanded_content=$(HOME="$HOME" envsubst '${HOME}' < "$source_file")
+  expanded_content=$(<"$source_file")
+  expanded_content="${expanded_content//\$\{HOME\}/$HOME}"
+  expanded_content="${expanded_content//\$HOME/$HOME}"
 
   # Check if block exists
   local action="added"
