@@ -4,7 +4,6 @@
 
 section_header "Initializing Debian"
 
-# Set apt flags based on interactive mode
 APT_FLAGS=""
 if [[ "$INTERACTIVE" != "true" ]]; then
   APT_FLAGS="-y"
@@ -73,7 +72,6 @@ if ! groups | grep -q docker; then
 fi
 
 if ! command -v aws 2>&1 >/dev/null; then
-  # Install aws
   curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
   unzip awscliv2.zip
   sudo ./aws/install
@@ -81,24 +79,20 @@ if ! command -v aws 2>&1 >/dev/null; then
 fi
 
 if ! command -v twilio 2>&1 >/dev/null; then
-  # Install twilio
   curl -L "https://runtime-cli-redirect-6533.twil.io/redirect-to-github?ext=.deb" -o "twilio.deb"
   sudo apt-get install ./twilio.deb
   sudo rm twilio.deb
 fi
 
 if [ ! -d "$HOME/.pyenv" ]; then
-  # Install pyenv
   curl -fsSL https://pyenv.run | bash
 fi
 
 if [ ! -d "$HOME/.jenv" ]; then
-  # Install jenv
   git clone https://github.com/jenv/jenv.git $HOME/.jenv
 fi
 
 if [ ! -d "$HOME/.autoenv" ]; then
-  # Install autoenv
   wget --show-progress -o /dev/null -O- 'https://raw.githubusercontent.com/hyperupcall/autoenv/master/scripts/install.sh' | sh
 fi
 
@@ -113,8 +107,5 @@ if ! command -v dart 2>&1 >/dev/null; then
   sudo apt-get update
   sudo apt-get install $APT_FLAGS dart
 fi
-
-ln -snf "$HOME/Developer/cortex/finetune" "$HOME/Developer/private-dev/servers/cortex/finetune/engine"
-ln -snf "$HOME/Developer/cortex/rag" "$HOME/Developer/private-dev/servers/cortex/rag/engine"
 
 section_footer "Debian setup"

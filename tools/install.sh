@@ -37,11 +37,4 @@ fi
 
 python "$PROFILE_DIR/tools/bin/dev-repos-init"
 
-if [ -d "$HOME/Developer/private-dev/servers/cortex/finetune" ]; then
-  ln -snf "$HOME/Developer/cortex/finetune" "$HOME/Developer/private-dev/servers/cortex/finetune/engine"
-fi
-if [ -d "$HOME/Developer/private-dev/servers/cortex/rag" ]; then
-  ln -snf "$HOME/Developer/cortex/rag" "$HOME/Developer/private-dev/servers/cortex/rag/engine"
-fi
-
 exec zsh

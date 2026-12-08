@@ -2,7 +2,6 @@
 
 set -e
 
-# Default comment character (can be overridden with 4th argument)
 COMMENT_CHAR="#"
 
 usage() {
@@ -41,7 +40,6 @@ remove_block() {
     return 0
   fi
 
-  # Remove the block (start marker through end marker, inclusive)
   local temp_file
   temp_file=$(mktemp)
   awk -v start="$start_pattern" -v end="$end_pattern" '
@@ -64,7 +62,6 @@ add_or_update_block() {
     exit 1
   fi
 
-  # Create dest file if it doesn't exist
   if [[ ! -f "$dest_file" ]]; then
     mkdir -p "$(dirname "$dest_file")"
     touch "$dest_file"
@@ -79,7 +76,6 @@ add_or_update_block() {
   expanded_content="${expanded_content//\$\{HOME\}/$HOME}"
   expanded_content="${expanded_content//\$HOME/$HOME}"
 
-  # Check if block exists
   local action="added"
   if grep -qF "$start_pattern" "$dest_file"; then
     # Extract existing block content for comparison
@@ -91,7 +87,6 @@ add_or_update_block() {
       return 0
     fi
 
-    # Remove existing block, then we'll append the new one
     local temp_file
     temp_file=$(mktemp)
     sed "/$start_pattern/,/$end_pattern/d" "$dest_file" > "$temp_file"
@@ -99,7 +94,6 @@ add_or_update_block() {
     action="updated"
   fi
 
-  # Append the block
   {
     echo ""
     echo "$start_pattern"
@@ -114,7 +108,6 @@ add_or_update_block() {
   fi
 }
 
-# Parse arguments
 if [[ $# -lt 2 ]]; then
   usage
 fi

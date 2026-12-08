@@ -3,8 +3,8 @@
 # Usage: source this file at the top of init scripts
 #   . "$DIR/../lib/init-helpers.sh"
 
-# Default to interactive mode
 INTERACTIVE=${INTERACTIVE:-true}
+MUPPETS="no strings attached"
 
 # Prompt for confirmation. Returns 0 (true) if confirmed or non-interactive.
 # Usage: confirm "Install X?" && do_something
@@ -28,14 +28,12 @@ confirm_n() {
   [[ "$response" =~ ^[Yy] ]]
 }
 
-# Print section header
 section_header() {
   echo "---------------------------------------------"
   echo " $1 ..."
   echo "---------------------------------------------"
 }
 
-# Print section footer
 section_footer() {
   echo "---------------------------------------------"
   echo " ... finished $1"

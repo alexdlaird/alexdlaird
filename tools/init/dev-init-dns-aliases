@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Keeps the DNS aliases current (whitefall).
+# Keeps the DNS aliases current.
 
 DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]:-$0}" )" &> /dev/null && pwd )
 

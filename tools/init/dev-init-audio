@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sets up the audio/video sink (ariel).
+# Sets up the audio/video sink.
 
 DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]:-$0}" )" &> /dev/null && pwd )
 
@@ -18,7 +18,6 @@ if [[ ! -d "$PRIVATE_DEV" ]]; then
   return 0 2>/dev/null || exit 1
 fi
 
-# Set apt flags based on interactive mode
 APT_FLAGS=""
 if [[ "$INTERACTIVE" != "true" ]]; then
   APT_FLAGS="-y"
@@ -38,7 +37,7 @@ sudo ufw allow from 192.168.86.0/22 to any port 8099 proto tcp
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 if ! sudo ufw status | grep -q "Status: active"; then
-  sudo ufw enable
+  sudo ufw --force enable
 fi
 
 # MediaMTX is a downloaded release binary; its config is versioned in private-dev.

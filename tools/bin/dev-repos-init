@@ -26,7 +26,7 @@ if not os.path.exists(DEVELOPER_DIR):
     os.mkdir(DEVELOPER_DIR)
 
 
-def provision(user, source, relative_dest):
+def provision(user: str, source: str, relative_dest: str) -> None:
     dest = os.path.join(DEVELOPER_DIR, relative_dest)
     if not os.path.exists(dest):
         print(f"--> Cloning {user}/{source} to {dest} ...")
@@ -58,13 +58,9 @@ print("---------------------------------------------")
 print(" Initializing repos ...")
 print("---------------------------------------------")
 
-for user, repo in repo_data.items():
-    if isinstance(repo, list):
-        for r in repo:
-            provision(user, r, r)
-    else:
-        for source, relative_dest in repo.items():
-            provision(user, source, relative_dest)
+for user, repos in repo_data.items():
+    for source, relative_dest in repos.items():
+        provision(user, source, relative_dest)
 
 home_env_file = os.path.join(ENV_DIR, "home-env")
 if os.path.exists(home_env_file):
@@ -74,7 +70,7 @@ if os.path.exists(home_env_file):
 
         shutil.copyfile(home_env_file, home_env_dest)
     else:
-        print(f"--> Overwriting {home_env_dest}")
+        print(f"--> Keeping existing {home_env_dest}")
 
 subprocess.run([os.path.join(os.path.dirname(os.path.realpath(__file__)), "dev-repos-link")], check=False)
 

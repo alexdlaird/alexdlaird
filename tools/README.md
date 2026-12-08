@@ -41,10 +41,11 @@ Some of my favorite terminal packages that `install.sh` sets up include:
 - [`tmux`](https://github.com/tmux/tmux) - Multiplex terminals
 - [`vim`](https://www.vim.org/) - Terminal text editor
 
-Happy coding!
-
 ## Local AI Tooling
 
-I build and run my own local AI model called [`cortex 🤖`](https://github.com/alexdlaird/cortex), 
-provisioned with [`dev-init-ai`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/init/dev-init-ai). Feel free to check out my tooling setup there if you're
-interested in something similar!
+I run a local model, [`cortex 🤖`](https://github.com/alexdlaird/cortex), on a GPU box provisioned with
+[`dev-init-ai`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/init/dev-init-ai), and drive it with Claude Code
+through [`claude-local`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/lib/rc-claude-local.sh). Feel free to
+check out the setup if you're interested in something similar!
+
+Happy coding!

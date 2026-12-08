@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sets up the print server (whitefall).
+# Sets up the print server.
 
 DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]:-$0}" )" &> /dev/null && pwd )
 
@@ -12,7 +12,6 @@ if [[ "$(uname -s)" != "Linux" ]]; then
   return 0 2>/dev/null || exit 1
 fi
 
-# Set apt flags based on interactive mode
 APT_FLAGS=""
 if [[ "$INTERACTIVE" != "true" ]]; then
   APT_FLAGS="-y"

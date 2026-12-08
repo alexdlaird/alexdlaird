@@ -12,16 +12,13 @@ if [[ "$OS_NAME" == "Darwin" ]]; then
   brew uninstall --cask flutter 2>/dev/null || true
 fi
 
-# Add pub-cache bin to PATH
 block-manager "$DIR/../lib/rc-dart.sh" "$HOME/.zshrc" "dart"
 . "$DIR/../lib/rc-dart.sh"
 
-# Install fvm if not present
 if ! command -v fvm 2>&1 >/dev/null; then
   dart pub global activate fvm
 fi
 
-# Install Flutter versions (skip if already installed)
 fvm list | grep -q "3.41.3" || fvm install 3.41.3
 fvm global 3.41.3
 

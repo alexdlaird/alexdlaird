@@ -6,35 +6,30 @@ DIR="$( dirname "$0" )"
 
 section_header "Initializing dev tools/dotfiles"
 
-# Add alexdlaird/bin to path
 "$DIR/../bin/block-manager" "$DIR/../lib/rc-alexdlaird-bin.sh" "$HOME/.zshrc" "alexdlaird-bin"
 . "$DIR/../lib/rc-alexdlaird-bin.sh"
 
-# Run background refresh tasks on terminal open
 block-manager "$DIR/../lib/rc-refresh.sh" "$HOME/.zshrc" "refresh"
 
 if [[ "$OS_NAME" == "Darwin" ]]; then
   block-manager "$DIR/../lib/rc-brew.sh" "$HOME/.zshrc" "brew"
+  block-manager "$DIR/../lib/rc-claude-local.sh" "$HOME/.zshrc" "claude-local"
 fi
 
 block-manager "$DIR/../lib/rc-autoenv.sh" "$HOME/.zshrc" "autoenv"
 
-# Add preferred editors to profile
 block-manager "$DIR/../lib/rc-editors.sh" "$HOME/.zshrc" "editors"
 
-# Install public SSH key
 mkdir -p "$HOME/.ssh"
 block-manager "$DIR/../lib/id_rsa.pub" "$HOME/.ssh/authorized_keys" "alexdlaird-pubkey"
 block-manager "$DIR/../lib/ssh_config" "$HOME/.ssh/config" "alexdlaird-ssh"
 
-# Initialize Git configs
 git config --global user.email "contact@alexlaird.com"
 "$DIR/../bin/dev-git-config"
 
 # Initialize vim config (use " for vim comments)
 block-manager "$DIR/../lib/.vimrc" "$HOME/.vimrc" "alexdlaird-vimrc" '"'
 
-# Initialize hosts
 HOSTS_FILE="$DIR/../env/hosts"
 if [ -f "$HOSTS_FILE" ]; then
   sudo block-manager "$HOSTS_FILE" "/etc/hosts" "alexdlaird-hosts"

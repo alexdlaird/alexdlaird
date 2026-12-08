@@ -2,7 +2,7 @@
 # Provisions a GitHub Actions runner on this Mac under its own CI user, so iOS jobs on different users run in parallel
 # and no job runs as the admin. A runner of the same name is replaced.
 #
-#   printf %s "$TOKEN" | sudo dev-init-mac-runner --user ci-a --repo my-org/my-app --name osiris-my-app \
+#   printf %s "$TOKEN" | sudo dev-init-mac-runner --user ci-a --repo my-org/my-app --name my-mac-my-app \
 #     [--labels waiter] [--android-home /Users/Shared/android-sdk]
 #
 # The registration token comes on stdin (or RUNNER_TOKEN), never as an argument. Safe to re-run.
@@ -83,9 +83,13 @@ ensure_user() {
 # A runner's home and the shared tool cache are all rebuildable churn (builds, caches, tool downloads); kept out of Time Machine, whose local
 # snapshots would otherwise hold every deleted build until a backup completes and fill the disk.
 ensure_excluded_from_backups() {
-  tmutil addexclusion -p "$HOME_DIR"
   mkdir -p "$TOOL_CACHE"
-  tmutil addexclusion -p "$TOOL_CACHE"
+  local path
+  for path in "$HOME_DIR" "$TOOL_CACHE"; do
+    if ! tmutil isexcluded "$path" | grep -q '^\[Excluded\]'; then
+      tmutil addexclusion -p "$path"
+    fi
+  done
 }
 
 ensure_login_keychain() {

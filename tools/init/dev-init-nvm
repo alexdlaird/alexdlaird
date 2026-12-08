@@ -10,7 +10,6 @@ if [[ "$(uname -s)" != "Darwin" ]] && [[ ! -f "$HOME/.nvm/nvm.sh" ]]; then
   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
 fi
 
-# Locate nvm.sh per-OS
 if [[ "$(uname -s)" == "Darwin" ]] && command -v brew >/dev/null 2>&1; then
   NVM_SH="$(brew --prefix nvm 2>/dev/null)/nvm.sh"
 else
@@ -22,15 +21,12 @@ if [[ ! -f "$NVM_SH" ]]; then
   return 1 2>/dev/null || exit 1
 fi
 
-# Provision the rc block for future zsh shells
 "$INIT_NVM_DIR/../bin/block-manager" "$INIT_NVM_DIR/../lib/rc-nvm.sh" "$HOME/.zshrc" "nvm"
 
-# Activate nvm in the current shell
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 mkdir -p "$NVM_DIR"
 . "$NVM_SH"
 
-# Install Node 24 (skip if already installed), activate it, set as default
 nvm ls 24 2>/dev/null | grep -q "v24" || nvm install 24
 nvm use 24 >/dev/null
 nvm alias default 24

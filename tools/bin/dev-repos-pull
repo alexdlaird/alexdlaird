@@ -10,7 +10,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCK_FILE = os.path.join(SCRIPT_DIR, "..", "env", "refresh", ".lock_repos-pull")
 
 
-def acquire_lock():
+def acquire_lock() -> None:
     os.makedirs(os.path.dirname(LOCK_FILE), exist_ok=True)
     if os.path.exists(LOCK_FILE):
         try:
@@ -26,7 +26,7 @@ def acquire_lock():
     atexit.register(release_lock)
 
 
-def release_lock():
+def release_lock() -> None:
     try:
         os.remove(LOCK_FILE)
     except FileNotFoundError:
@@ -51,7 +51,6 @@ for tld in DIRS:
         for dir_name in os.listdir(tld):
             try:
                 repo = git.Repo(os.path.join(tld, dir_name))
-                repo.git_dir
                 if repo.is_dirty(untracked_files=False):
                     print(f" -> Skipping {dir_name} (dirty working tree)")
                     continue

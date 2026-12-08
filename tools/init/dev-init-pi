@@ -4,7 +4,6 @@
 
 section_header "Initializing Raspberry Pi"
 
-# Set apt flags based on interactive mode
 APT_FLAGS=""
 if [[ "$INTERACTIVE" != "true" ]]; then
   APT_FLAGS="-y"
@@ -23,17 +22,14 @@ sudo apt-get install $APT_FLAGS --ignore-missing \
 sudo apt-get autoremove $APT_FLAGS
 
 if ! command -v pyenv 2>&1 >/dev/null; then
-  # Install pyenv
   curl -fsSL https://pyenv.run | bash
 fi
 
 if ! command -v jenv 2>&1 >/dev/null; then
-  # Install jenv
   git clone https://github.com/jenv/jenv.git $HOME/.jenv
 fi
 
 if [ ! -d "$HOME/.autoenv" ]; then
-  # Install autoenv
   wget --show-progress -o /dev/null -O- 'https://raw.githubusercontent.com/hyperupcall/autoenv/master/scripts/install.sh' | sh
 fi
 

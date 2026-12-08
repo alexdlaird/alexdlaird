@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Iterable
 
 BIN_DIR = os.path.dirname(os.path.realpath(__file__))
 LIB_DIR = os.path.join(BIN_DIR, "..", "lib")
@@ -28,21 +29,21 @@ HOOK_NAMES = [
 
 
 class GitConfigError(Exception):
-    def __init__(self, args, returncode, stderr):
+    def __init__(self, args: tuple[str, ...], returncode: int, stderr: str) -> None:
         super().__init__(f"git config {' '.join(args)} failed (exit {returncode}): {stderr.strip()}")
         self.args_run = args
         self.returncode = returncode
         self.stderr = stderr
 
 
-def git_config(*args, check=True):
+def git_config(*args: str, check: bool = True) -> str:
     result = subprocess.run(["git", "config", *args], capture_output=True, text=True)
     if check and result.returncode != 0:
         raise GitConfigError(args, result.returncode, result.stderr)
     return result.stdout
 
 
-def set_unless_current(scope, key, values):
+def set_unless_current(scope: list[str], key: str, values: str | list[str]) -> None:
     values = [values] if isinstance(values, str) else list(values)
     if git_config(*scope, "--get-all", key, check=False).splitlines() == values:
         return
@@ -51,14 +52,14 @@ def set_unless_current(scope, key, values):
         git_config(*scope, "--add", key, value)
 
 
-def sync_core_config():
+def sync_core_config() -> None:
     set_unless_current(["--global"], "user.name", PERSONAL_NAME)
     set_unless_current(["--global"], "user.useConfigOnly", "true")
     set_unless_current(["--global"], "core.excludesFile", GITIGNORE_DEST)
     subprocess.run([BLOCK_MANAGER, GITIGNORE_SOURCE, GITIGNORE_DEST, "alexdlaird-gitignore"], check=True)
 
 
-def allowed_emails():
+def allowed_emails() -> list[str]:
     """The personal email, plus any others listed (one per line) in private-dev once it's cloned."""
     emails = [PERSONAL_EMAIL]
     if os.path.exists(PRIVATE_ALLOWED_EMAILS_FILE):
@@ -67,20 +68,20 @@ def allowed_emails():
     return emails
 
 
-def write_personal_config():
+def write_personal_config() -> None:
     path = os.path.expanduser(PERSONAL_CONFIG)
     set_unless_current(["--file", path], "user.name", PERSONAL_NAME)
     set_unless_current(["--file", path], "user.email", PERSONAL_EMAIL)
     set_unless_current(["--file", path], "identity.allowedEmail", allowed_emails())
 
 
-def personal_include_conditions():
+def personal_include_conditions() -> set[str]:
     entries = git_config("--global", "--get-regexp", r"^includeif\..*\.path$", check=False).splitlines()
     return {key[len("includeif."):-len(".path")] for key, _, value in (e.partition(" ") for e in entries)
             if value == PERSONAL_CONFIG}
 
 
-def sync_includes(owners):
+def sync_includes(owners: Iterable[str]) -> None:
     wanted = {f"hasconfig:remote.*.url:{fmt.format(owner)}" for owner in owners for fmt in REMOTE_URL_FORMATS}
     current = personal_include_conditions()
     for condition in sorted(current - wanted):
@@ -91,7 +92,7 @@ def sync_includes(owners):
         print(f" -> Added personal identity for {condition}")
 
 
-def install_hook_dispatchers():
+def install_hook_dispatchers() -> None:
     configured = git_config("--global", "--get", "core.hooksPath", check=False).strip()
     if configured and os.path.realpath(os.path.expanduser(configured)) != os.path.realpath(HOOKS_DIR):
         print(f"!!> core.hooksPath is already {configured}, not installing the identity guard")
@@ -107,7 +108,7 @@ def install_hook_dispatchers():
     set_unless_current(["--global"], "core.hooksPath", HOOKS_DIR)
 
 
-def main():
+def main() -> None:
     if not os.path.exists(REPOS_JSON_FILE):
         print(f"!!> Config file {REPOS_JSON_FILE} does not exist, nothing to do")
         sys.exit(1)

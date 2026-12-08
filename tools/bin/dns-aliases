@@ -38,11 +38,11 @@ class AliasError(Exception):
     """A problem with one alias; the others still sync."""
 
 
-def log(message):
+def log(message: str) -> None:
     print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}", flush=True)
 
 
-def env_value(name, path=os.path.expanduser(os.path.join("~", ".env"))):
+def env_value(name: str, path: str = os.path.expanduser(os.path.join("~", ".env"))) -> str | None:
     if os.environ.get(name):
         return os.environ[name]
     try:
@@ -56,7 +56,7 @@ def env_value(name, path=os.path.expanduser(os.path.join("~", ".env"))):
     return None
 
 
-def doh_addresses(resolver, host):
+def doh_addresses(resolver: str, host: str) -> set[str]:
     query = urllib.parse.urlencode({"name": host, "type": "A"})
     request = urllib.request.Request(f"{resolver}?{query}", headers={"Accept": "application/dns-json"})
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
@@ -68,7 +68,7 @@ def doh_addresses(resolver, host):
     return {record["data"] for record in answer.get("Answer", []) if record.get("type") == DNS_TYPE_A}
 
 
-def resolved(host):
+def resolved(host: str) -> set[str]:
     """The union of what each resolver answers, so one resolver being down (or a step behind) loses nothing."""
     addresses, failures = set(), []
     for resolver in DOH_RESOLVERS:
@@ -81,7 +81,7 @@ def resolved(host):
     return addresses
 
 
-def ddns_update(update_url, domain, host, address, password):
+def ddns_update(update_url: str, domain: str, host: str, address: str, password: str) -> None:
     query = urllib.parse.urlencode({"host": host, "domain": domain, "password": password, "ip": address})
     try:
         with urllib.request.urlopen(f"{update_url}?{query}", timeout=TIMEOUT_SECONDS) as response:
@@ -93,7 +93,7 @@ def ddns_update(update_url, domain, host, address, password):
         raise AliasError(f"the dynamic DNS service refused {host}.{domain}: {'; '.join(errors) or body[:200]}")
 
 
-def sync(config, password, dry_run):
+def sync(config: dict, password: str | None, dry_run: bool) -> bool:
     domain = config["domain"]
     failed = False
     for host, alias in config["aliases"].items():
@@ -118,7 +118,7 @@ def sync(config, password, dry_run):
     return not failed
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="Keep friendly names on a domain pointed at other hosts.")
     parser.add_argument("--config", default=os.environ.get("DNS_ALIASES_CONFIG", DEFAULT_CONFIG))
     parser.add_argument("--dry-run", action="store_true", help="print the changes without making them")

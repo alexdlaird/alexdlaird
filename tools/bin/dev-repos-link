@@ -7,7 +7,7 @@ DEVELOPER_DIR = os.path.expanduser(os.path.join("~", "Developer"))
 PRIVATE_LINK_SCRIPT = os.path.join(DEVELOPER_DIR, "private-dev", "bin", "dev-repos-link")
 
 
-def main():
+def main() -> None:
     if not os.path.isfile(PRIVATE_LINK_SCRIPT):
         print(f"!!> {PRIVATE_LINK_SCRIPT} does not exist, nothing to link")
         sys.exit(0)
