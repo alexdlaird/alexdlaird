@@ -45,7 +45,10 @@ Some of my favorite terminal packages that `install.sh` sets up include:
 
 I run a local model, [`cortex 🤖`](https://github.com/alexdlaird/cortex), on a GPU box provisioned with
 [`dev-init-ai`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/init/dev-init-ai), and drive it with Claude Code
-through [`claude-local`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/lib/rc-claude-local.sh). Feel free to
-check out the setup if you're interested in something similar!
+through [`claude-local`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/lib/rc-claude-local.sh), with
+[opencode](https://opencode.ai) through
+[`opencode.json`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/lib/opencode.json), or both;
+[`dev-init-ai-client`](https://github.com/alexdlaird/alexdlaird/blob/main/tools/init/dev-init-ai-client) asks which.
+Feel free to check out the setup if you're interested in something similar!
 
 Happy coding!

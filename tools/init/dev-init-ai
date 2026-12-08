@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sets up the local AI box (cortex): one Ollama model, served to Claude Code over the LAN.
+# Sets up the local AI box (cortex): one Ollama model, served to Claude Code and opencode over the LAN. Clients,
+# including on this box, come from dev-init-ai-client.
 
 DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]:-$0}" )" &> /dev/null && pwd )
 
@@ -74,12 +75,6 @@ if [[ "$(cat "$OLLAMA_OVERRIDE" 2>/dev/null)" != "$OLLAMA_OVERRIDE_CONTENT" ]]; 
 fi
 
 for _ in $(seq 1 60); do curl -fs http://localhost:11434/api/version >/dev/null && break; sleep 1; done
-
-if [[ ! -x "$HOME/.local/bin/claude" ]]; then
-  curl -fsSL https://claude.ai/install.sh | bash
-fi
-"$DIR/../bin/block-manager" "$DIR/../lib/rc-local-bin.sh" "$HOME/.zshrc" "local-bin"
-"$DIR/../bin/block-manager" "$DIR/../lib/rc-claude-local.sh" "$HOME/.zshrc" "claude-local"
 
 if [[ ! -d "$HOME/Developer/cortex" ]]; then
   echo "!!> $HOME/Developer/cortex not found; rerun the bootstrap once repos are cloned to build the model."

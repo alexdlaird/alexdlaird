@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/cortex:latest",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://cortex:11434/v1"
+      },
+      "models": {
+        "cortex:latest": {
+          "limit": {
+            "context": 262144
+          }
+        }
+      }
+    }
+  }
+}

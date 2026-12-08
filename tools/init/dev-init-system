@@ -45,6 +45,9 @@ if confirm "Configure dev tools and dotfiles?"; then
   zsh "$DIR/dev-init-tools"
 fi
 
+# 3a. Local AI client (claude-local/opencode) - prompts for which
+bash "$DIR/dev-init-ai-client"
+
 # 4. Python (pyenv) - all or nothing, prompt once
 if confirm "Install Python environment (pyenv)?"; then
   zsh "$DIR/dev-init-pyenv"

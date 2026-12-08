@@ -11,5 +11,6 @@
 *.tfstate
 *.tfstate.backup
 .claude/
+.opencode/
 .playwright-mcp/
 inuse.*.lock

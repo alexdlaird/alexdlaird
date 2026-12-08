@@ -13,7 +13,6 @@ block-manager "$DIR/../lib/rc-refresh.sh" "$HOME/.zshrc" "refresh"
 
 if [[ "$OS_NAME" == "Darwin" ]]; then
   block-manager "$DIR/../lib/rc-brew.sh" "$HOME/.zshrc" "brew"
-  block-manager "$DIR/../lib/rc-claude-local.sh" "$HOME/.zshrc" "claude-local"
 fi
 
 block-manager "$DIR/../lib/rc-autoenv.sh" "$HOME/.zshrc" "autoenv"

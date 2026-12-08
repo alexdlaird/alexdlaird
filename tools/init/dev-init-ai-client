@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Installs the client(s) that drive the cortex model: claude-local (Claude Code) and/or opencode.
+
+DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]:-$0}" )" &> /dev/null && pwd )
+
+. "$DIR/../lib/init-helpers.sh"
+
+section_header "Initializing local AI client"
+
+CLIENT_CHOICE="n"
+if [[ "$INTERACTIVE" == "true" ]]; then
+  read -p "Local AI client for cortex? [c]laude-local / [o]pencode / [b]oth / [n]one [n] " CLIENT_CHOICE
+  CLIENT_CHOICE=${CLIENT_CHOICE:-n}
+fi
+
+install_claude_code() {
+  if [[ "$(uname -s)" != "Darwin" && ! -x "$HOME/.local/bin/claude" ]]; then
+    curl -fsSL https://claude.ai/install.sh | bash
+  fi
+}
+
+install_opencode() {
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    brew tap anomalyco/tap
+    brew trust --tap anomalyco/tap
+    brew install anomalyco/tap/opencode-v2
+  elif ! command -v opencode >/dev/null 2>&1; then
+    curl -fsSL https://opencode.ai/v2/install | bash
+  fi
+}
+
+if [[ "$(uname -s)" != "Darwin" && "$CLIENT_CHOICE" =~ ^[CcOoBb] ]]; then
+  "$DIR/../bin/block-manager" "$DIR/../lib/rc-local-bin.sh" "$HOME/.zshrc" "local-bin"
+fi
+
+case "$CLIENT_CHOICE" in
+  [Cc]*|[Bb]*)
+    install_claude_code
+    "$DIR/../bin/block-manager" "$DIR/../lib/rc-claude-local.sh" "$HOME/.zshrc" "claude-local"
+    ;;
+  *) "$DIR/../bin/block-manager" --remove "claude-local" "$HOME/.zshrc" ;;
+esac
+
+case "$CLIENT_CHOICE" in
+  [Oo]*|[Bb]*)
+    install_opencode
+    "$DIR/../bin/block-manager" "$DIR/../lib/rc-opencode.sh" "$HOME/.zshrc" "opencode"
+    ;;
+  *) "$DIR/../bin/block-manager" --remove "opencode" "$HOME/.zshrc" ;;
+esac
+
+section_footer "local AI client setup"
