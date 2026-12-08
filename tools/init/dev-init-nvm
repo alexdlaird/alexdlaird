@@ -7,7 +7,7 @@ section_header "Initializing nvm/Node"
 
 # Install nvm via curl on Linux if missing (Mac gets it via brew in dev-init-mac-brew)
 if [[ "$(uname -s)" != "Darwin" ]] && [[ ! -f "$HOME/.nvm/nvm.sh" ]]; then
-  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | PROFILE=/dev/null bash
 fi
 
 if [[ "$(uname -s)" == "Darwin" ]] && command -v brew >/dev/null 2>&1; then
